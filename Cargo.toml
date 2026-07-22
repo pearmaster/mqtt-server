@@ -1,0 +1,23 @@
+[package]
+name = "mqtt-server"
+version = "0.1.0"
+edition = "2021"
+authors = ["Jacob Brunson <github@jacobbrunson.com>"]
+description = "A high-performance MQTTv5 packet-transport TCP server library (not a broker: no topic-based routing)"
+license = "MIT"
+repository = "https://github.com/stinger-ipc/mqtt-server"
+
+[dependencies]
+rumqttc-v5-next = { version = "0.33", default-features = false }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "sync", "macros", "time"] }
+tokio-util = { version = "0.7", features = ["codec"] }
+futures-util = { version = "0.3", default-features = false, features = ["sink"] }
+flume = { version = "0.12", features = ["async"] }
+dashmap = "6"
+tracing = "0.1"
+thiserror = "2.0"
+bytes = "1"
+
+[dev-dependencies]
+tokio = { version = "1", features = ["full"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
